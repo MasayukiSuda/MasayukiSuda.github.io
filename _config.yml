@@ -1,2 +1,4 @@
 theme: jekyll-theme-cayman
 title: あちこち吉方位マップ
+exclude:
+  - README.md

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あちこち吉方位マップ｜吉方位を地図で調べる無料アプリ（九星気学・風水）</title>
+<meta name="description" content="九星気学・風水の方位線を地図に引く無料アプリ。生年月日を入れると、本命星から今年・今月・今日の吉方位を地図に色分けします。引っ越しや旅行の日を選んで、年盤・月盤・日盤の吉凶も調べられます。iPhone・Android 対応。">
+<link rel="canonical" href="https://masayukisuda.github.io/">
+<link rel="icon" href="/achikochi/app_icon.png">
+<link rel="apple-touch-icon" href="/achikochi/app_icon.png">
+<meta name="theme-color" content="#0b5a1e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="あちこち吉方位マップ">
+<meta property="og:title" content="あちこち吉方位マップ｜行きたい日の吉方位を、地図でひと目で。">
+<meta property="og:description" content="九星気学・風水の方位線を地図に引き、本命星から吉方位を色分けする無料アプリ。">
+<meta property="og:url" content="https://masayukisuda.github.io/">
+<meta property="og:image" content="https://masayukisuda.github.io/achikochi/images/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=953373015">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "あちこち吉方位マップ",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "LifestyleApplication",
+  "description": "九星気学・風水の方位線を地図に引き、本命星から吉方位を色分けする無料アプリ。",
+  "image": "https://masayukisuda.github.io/achikochi/app_icon.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "sameAs": [
+    "https://apps.apple.com/jp/app/id953373015",
+    "https://play.google.com/store/apps/details?id=com.daasuu.achikochikichihoui"
+  ]
+}
+</script>
+<style>
+:root {
+  --green: #0b5a1e;
+  --green-deep: #073d14;
+  --green-soft: #e4efdc;
+  --green-mist: #f3f7ee;
+  --lucky: #2e8b3e;
+  --unlucky: #d9a3a0;
+  --gold: #b8892b;
+  --ink: #1c2a1f;
+  --ink-sub: #4d5c50;
+  --line: #d6e0cf;
+  --bg: #fbfcf8;
+  --card: #ffffff;
+  --shadow: 0 18px 40px -18px rgba(7, 61, 20, .35);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --green: #7cc48a;
+    --green-deep: #0f2a16;
+    --green-soft: #1d3322;
+    --green-mist: #142218;
+    --gold: #d9b25a;
+    --ink: #e7efe5;
+    --ink-sub: #a9b8aa;
+    --line: #2c4231;
+    --bg: #0e1910;
+    --card: #16241a;
+    --shadow: 0 18px 40px -18px rgba(0, 0, 0, .7);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+img { max-width: 100%; height: auto; display: block; }
+.nb { display: inline-block; }
+/* 見出しは句読点でだけ折り返す（「方｜位線」のような泣き別れを防ぐ） */
+h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--green); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* ヘッダ */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.brand img { width: 34px; height: 34px; border-radius: 8px; }
+.site-header nav { margin-left: auto; display: flex; gap: 20px; font-size: 14px; }
+.site-header nav a { color: var(--ink-sub); text-decoration: none; }
+.site-header nav a:hover { color: var(--green); }
+@media (max-width: 640px) { .site-header nav { display: none; } }
+
+/* ヒーロー */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(1200px 500px at 85% 10%, rgba(255,255,255,.10), transparent 60%),
+    linear-gradient(160deg, #0d6a24 0%, #0b5a1e 45%, #073d14 100%);
+  color: #fff;
+}
+.hero::before {
+  /* 方位線をうっすら敷く */
+  content: ""; position: absolute; inset: 0; opacity: .14; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(50% - .5px), #fff calc(50% - .5px), #fff calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(0deg, transparent calc(50% - .5px), #fff calc(50% - .5px), #fff calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(30deg, transparent calc(50% - .5px), #fff calc(50% - .5px), #fff calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(-30deg, transparent calc(50% - .5px), #fff calc(50% - .5px), #fff calc(50% + .5px), transparent calc(50% + .5px));
+  -webkit-mask-image: radial-gradient(circle at 78% 55%, #000 0 35%, transparent 70%);
+          mask-image: radial-gradient(circle at 78% 55%, #000 0 35%, transparent 70%);
+}
+.hero .wrap {
+  position: relative;
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center;
+  padding-top: 64px; padding-bottom: 72px;
+}
+.eyebrow {
+  display: inline-block; font-size: 13px; letter-spacing: .08em;
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+}
+.hero h1 {
+  font-size: clamp(32px, 5.2vw, 54px); line-height: 1.3; margin: 18px 0 16px;
+  letter-spacing: .02em; font-weight: 800;
+}
+.hero .lead { font-size: 17px; color: rgba(255,255,255,.88); margin: 0 0 28px; max-width: 30em; }
+.badges { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.badges a { display: block; transition: transform .15s; }
+.badges a:hover { transform: translateY(-2px); }
+.badges img { height: 44px; width: auto; }
+.trust { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: rgba(255,255,255,.85); }
+.trust .stars { color: #f3cf6b; letter-spacing: 1px; }
+.phones { position: relative; height: 560px; }
+.phone {
+  position: absolute; width: 250px; border-radius: 38px; padding: 9px;
+  background: #101410; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), inset 0 0 0 1.5px #3a423a;
+}
+.phone img { border-radius: 30px; width: 100%; }
+.phones .p1 { left: 4%; top: 0; transform: rotate(-4deg); }
+.phones .p2 { right: 2%; top: 70px; transform: rotate(5deg); }
+.phones .p3 { left: 30%; top: 250px; width: 220px; border-radius: 30px; padding: 7px; transform: rotate(1deg); z-index: 2; }
+.phones .p3 img { border-radius: 24px; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 44px; padding-bottom: 40px; }
+  .phones { height: 440px; max-width: 420px; width: 100%; margin: 0 auto; }
+  .phone { width: 200px; border-radius: 30px; padding: 7px; }
+  .phone img { border-radius: 24px; }
+  .phones { height: 500px; }
+  .phones .p3 { width: 170px; top: 220px; left: 29%; border-radius: 24px; padding: 6px; }
+  .phones .p3 img { border-radius: 19px; }
+}
+
+/* 3つの要点 */
+.points { background: var(--card); border-bottom: 1px solid var(--line); }
+.points ul {
+  list-style: none; margin: 0 auto; padding: 26px 20px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+}
+.points li { display: flex; gap: 14px; align-items: flex-start; }
+.points .ico {
+  flex: none; width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center; background: var(--green-soft); color: var(--green);
+}
+.points strong { display: block; font-size: 15px; }
+.points span { font-size: 13px; color: var(--ink-sub); line-height: 1.6; }
+@media (max-width: 760px) { .points ul { grid-template-columns: 1fr; } }
+
+/* セクション共通 */
+section.block { padding: 88px 0; }
+.sec-head { text-align: center; margin-bottom: 52px; }
+.sec-head .kicker { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: .16em; }
+.sec-head h2 { font-size: clamp(24px, 3.6vw, 34px); margin: 8px 0 10px; line-height: 1.45; }
+.sec-head p { color: var(--ink-sub); margin: 0 auto; max-width: 36em; }
+
+/* 機能 */
+.feature {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+  margin: 0 auto 96px; max-width: 920px;
+}
+.feature:last-child { margin-bottom: 0; }
+.feature:nth-child(even) .f-media { order: 2; }
+.f-media { display: flex; justify-content: center; position: relative; }
+.f-media::before {
+  content: ""; position: absolute; width: 330px; height: 330px; border-radius: 50%;
+  background: var(--green-soft); top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+.f-media .phone { position: relative; width: 260px; }
+.f-num { font-family: Georgia, "Times New Roman", serif; color: var(--gold); font-size: 15px; letter-spacing: .1em; }
+.feature h3 { font-size: clamp(22px, 3vw, 28px); line-height: 1.5; margin: 6px 0 14px; }
+.feature p { color: var(--ink-sub); margin: 0 0 14px; }
+.feature ul { margin: 0; padding-left: 1.2em; color: var(--ink-sub); font-size: 15px; }
+.feature li { margin-bottom: 4px; }
+.tag {
+  display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--lucky);
+  border-radius: 6px; padding: 1px 8px; margin-left: 6px; vertical-align: 3px;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-sub); margin: 12px 0 0; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+@media (max-width: 760px) {
+  .feature { grid-template-columns: 1fr; gap: 28px; margin-bottom: 72px; }
+  .feature:nth-child(even) .f-media { order: 0; }
+  .f-media::before { width: 260px; height: 260px; }
+  .f-media .phone { width: 220px; }
+}
+
+/* こんなときに */
+.scenes { background: var(--green-mist); }
+.scene-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.scene {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+}
+.scene .emoji { font-size: 28px; line-height: 1; }
+.scene h3 { font-size: 17px; margin: 12px 0 6px; }
+.scene p { font-size: 14px; color: var(--ink-sub); margin: 0; line-height: 1.7; }
+@media (max-width: 860px) { .scene-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .scene-grid { grid-template-columns: 1fr; } }
+
+/* 使い方 */
+.steps { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; display: grid; gap: 16px; counter-reset: step; }
+.steps li {
+  counter-increment: step; position: relative;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 22px 24px 22px 84px;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 24px; top: 22px;
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--green); color: var(--bg); font-weight: 800; font-size: 18px;
+}
+.steps h3 { margin: 0 0 4px; font-size: 17px; }
+.steps p { margin: 0; color: var(--ink-sub); font-size: 15px; }
+
+/* iOS / Android */
+.compare { background: var(--green-mist); }
+.table-wrap { max-width: 760px; margin: 0 auto; overflow-x: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; font-size: 15px; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+thead th { background: var(--green-soft); font-size: 14px; }
+tbody th { font-weight: 600; width: 34%; color: var(--ink-sub); }
+.ok { color: var(--lucky); font-weight: 700; }
+@media (prefers-color-scheme: dark) { .ok { color: var(--green); } }
+.soon { display: inline-block; font-size: 13px; color: var(--gold); border: 1px solid currentColor; border-radius: 6px; padding: 0 8px; }
+.note { max-width: 760px; margin: 14px auto 0; font-size: 13px; color: var(--ink-sub); }
+.android-shots { max-width: 760px; margin: 0 auto 36px; }
+.android-shots .label { text-align: center; font-size: 14px; font-weight: 700; color: var(--ink-sub); margin: 0 0 16px; }
+.shot-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.shot-row li { margin: 0; }
+.shot-row .phone { position: relative; width: 100%; max-width: 210px; margin: 0 auto; border-radius: 26px; padding: 6px; }
+.shot-row .phone img { border-radius: 20px; }
+.shot-row p { text-align: center; font-size: 13px; color: var(--ink-sub); margin: 10px 0 0; line-height: 1.5; }
+@media (max-width: 560px) {
+  .shot-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shot-row li { scroll-snap-align: center; }
+}
+
+/* FAQ */
+.faq { max-width: 820px; margin: 0 auto; }
+.faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 18px 40px 18px 0; position: relative;
+  font-weight: 700; font-size: 16px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 6px; top: 12px; font-size: 26px; font-weight: 400; color: var(--green);
+  transition: transform .2s;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 18px; color: var(--ink-sub); }
+
+/* 最後の CTA */
+.cta {
+  background: linear-gradient(160deg, #0d6a24, #073d14); color: #fff; text-align: center;
+  padding: 80px 0;
+}
+.cta img.icon { width: 88px; height: 88px; border-radius: 20px; margin: 0 auto 18px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); }
+.cta h2 { font-size: clamp(24px, 3.6vw, 32px); margin: 0 0 8px; line-height: 1.45; }
+.cta p { color: rgba(255,255,255,.85); margin: 0 0 28px; }
+.cta .badges { justify-content: center; }
+
+footer { padding: 32px 0 40px; font-size: 13px; color: var(--ink-sub); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+footer a { color: var(--ink-sub); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/achikochi/app_icon.png" alt="" width="34" height="34">あちこち吉方位マップ</a>
+    <nav aria-label="ページ内">
+      <a href="#features">できること</a>
+      <a href="#howto">使い方</a>
+      <a href="#platforms">iPhone / Android</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">九星気学・風水の吉方位マップ</span>
+        <h1><span class="nb">行きたい日の</span><span class="nb">吉方位を、</span><br><span class="nb">地図でひと目で。</span></h1>
+        <p class="lead">生年月日を入れるだけで、本命星から吉方位を地図に色分け。引っ越しや旅行の日を選べば、その日の年盤・月盤・日盤もすぐに確かめられます。</p>
+        <div class="badges">
+          <a href="https://apps.apple.com/jp/app/id953373015"><img src="/images/btn_appstore.png" alt="App Store からダウンロード"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.daasuu.achikochikichihoui&amp;hl=ja"><img src="/images/btn_googleplay.png" alt="Google Play で手に入れよう"></a>
+        </div>
+        <div class="trust">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> App Store 評価 4.6（4,900件以上）</span>
+          <span>2015年から続く方位アプリ</span>
+        </div>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone p1"><img src="/achikochi/images/kippou-map.webp" alt="" width="660" height="1434"></div>
+        <div class="phone p2"><img src="/achikochi/images/kippou-board.webp" alt="" width="660" height="1434" loading="lazy"></div>
+        <div class="phone p3"><img src="/achikochi/images/android-kippou-board.webp" alt="" width="540" height="928"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="points">
+    <ul class="wrap">
+      <li>
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span>
+        <div><strong>方位線は4種類</strong><span>風水45／45・気学30／60・気学12方位・風水24方位</span></div>
+      </li>
+      <li>
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+        <div><strong>年盤・月盤・日盤</strong><span>立春と節入りの時刻で切り替え。未来の日付も選べます</span></div>
+      </li>
+      <li>
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+        <div><strong>機能はすべて無料</strong><span>広告つきで、すべての機能をお使いいただけます</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FEATURES</div>
+        <h2>行き先が吉か凶か、<br>出かける前にわかる。</h2>
+        <p>中心にしたい場所を決めると、そこから伸びる方位線がそのまま地図に重なります。</p>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <div class="f-media"><div class="phone"><img src="/achikochi/images/kippou-map.webp" alt="地図の方位ごとに吉方位を緑、凶方位を薄い赤で塗った画面" width="660" height="1434" loading="lazy"></div></div>
+          <div>
+            <div class="f-num">01</div>
+            <h3>本命星から、吉方位を地図に色分け</h3>
+            <p>設定で「吉方位を表示」をオンにして生年月日を入れると、本命星・月命星から今年・今月・今日の吉方位を出し、地図の方位ごとに色を付けます。</p>
+            <div class="legend">
+              <span><i style="background:#1f7a33"></i>最大吉方</span>
+              <span><i style="background:#7fc08a"></i>吉方位</span>
+              <span><i style="background:#e9b9b5"></i>凶方位</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="f-media"><div class="phone"><img src="/achikochi/images/kippou-board.webp" alt="日付を選んで年盤・月盤・日盤の吉凶を確かめる画面" width="660" height="1434" loading="lazy"></div></div>
+          <div>
+            <div class="f-num">02</div>
+            <h3>行きたい日の盤を、前もって調べる<span class="tag">NEW</span></h3>
+            <p>「吉方位を調べる」から好きな日付を選ぶと、その日の年盤・月盤・日盤が見られます。引っ越しや旅行の日の方位を、前もって確かめられます。</p>
+            <ul>
+              <li>五黄殺・暗剣殺・本命殺・本命的殺・月命殺・月命的殺・破・定位対冲のうち、どれで凶になったかも表示</li>
+              <li>年は立春、月は節入りの時刻で切り替え（国立天文台の暦要項と同じ時刻）</li>
+              <li>◀ ▶ で1年・1か月・1日ずつ送れます</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="f-media"><div class="phone"><img src="/achikochi/images/systems.webp" alt="方位線の種類を選ぶ画面" width="660" height="1434" loading="lazy"></div></div>
+          <div>
+            <div class="f-num">03</div>
+            <h3>流派に合わせて、方位線を4種類から</h3>
+            <p>風水45／45、気学30／60（九星気学の八方位）、気学12方位、風水24方位。いつでも切り替えられ、吉方位の色分けも選んだ区切りに合わせます。</p>
+            <p>方位線は球面三角法（大圏）で計算しているので、遠くまで延ばしても方位がずれません。</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="f-media"><div class="phone"><img src="/achikochi/images/search.webp" alt="住所や地名で行き先を検索する画面" width="660" height="1434" loading="lazy"></div></div>
+          <div>
+            <div class="f-num">04</div>
+            <h3>行き先を検索して、すぐ確認</h3>
+            <p>住所や地名で検索すると、その場所が中心から見てどの方位に入るかがすぐにわかります。左上の方位盤には、中心からの方位と距離も表示します。</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="f-media"><div class="phone"><img src="/achikochi/images/declination.webp" alt="偏角を設定する画面" width="660" height="1434" loading="lazy"></div></div>
+          <div>
+            <div class="f-num">05</div>
+            <h3>磁北のずれ（偏角）も補正</h3>
+            <p>真北と磁北の差は場所によって変わります。地図の位置から世界磁気モデル（WMM）で自動計算し、値は手で書き換えることも、補正をオフにすることもできます。</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="f-media"><div class="phone"><img src="/achikochi/images/maps.webp" alt="自宅・職場・旅行先など複数の地図を登録した設定画面" width="660" height="1434" loading="lazy"></div></div>
+          <div>
+            <div class="f-num">06</div>
+            <h3>地図はいくつでも登録できる</h3>
+            <p>自宅・職場・実家・旅先など、場所ごとに中心と方位線の種類を分けて持てます。地図ごとに別の生年月日を使えるので、家族それぞれの吉方位も見られます。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">SCENES</div>
+        <h2>こんなときに</h2>
+      </div>
+      <div class="scene-grid">
+        <div class="scene"><div class="emoji" aria-hidden="true">🧳</div><h3>吉方位旅行・祐気取り</h3><p>候補の旅先が、自宅から見てどの方位に入るかを確かめる。</p></div>
+        <div class="scene"><div class="emoji" aria-hidden="true">🏠</div><h3>引っ越し・新居探し</h3><p>引っ越し先の方位と、引っ越す日の盤をあわせて調べる。</p></div>
+        <div class="scene"><div class="emoji" aria-hidden="true">⛩️</div><h3>神社・パワースポット</h3><p>お参りの前に、方位と距離を見ておく。</p></div>
+        <div class="scene"><div class="emoji" aria-hidden="true">💼</div><h3>新しい職場・学校</h3><p>今の住まいから見て、どの方位にあるかを知る。</p></div>
+        <div class="scene"><div class="emoji" aria-hidden="true">🗺️</div><h3>方位占いの答え合わせ</h3><p>占いで出た方角が、地図のどのあたりかをひと目で見る。</p></div>
+        <div class="scene"><div class="emoji" aria-hidden="true">📅</div><h3>今月の吉方位チェック</h3><p>今年・今月・今日の吉方位を、地図の色で確かめる。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="howto">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">HOW TO</div>
+        <h2>使い方は、3ステップ</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>中心の場所を決める</h3><p>地図を動かして「地図中央を中心に設定」。自宅など、方位を測る起点にしたい場所を選びます。</p></li>
+        <li><h3>方位線の種類を選ぶ</h3><p>風水・気学の4種類から、ふだん使っているものを選びます。</p></li>
+        <li><h3>生年月日を入れて、吉方位を見る</h3><p>設定で「吉方位を表示」をオンにして生年月日を入れると、地図に吉方位の色が付きます。日付を選んで調べるだけなら、オフのままでも使えます。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block compare" id="platforms">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">PLATFORMS</div>
+        <h2>iPhone と Android</h2>
+        <p>どちらも、方位線と吉方位の機能はすべて無料で使えます。</p>
+      </div>
+      <div class="android-shots">
+        <p class="label">Android 版の画面</p>
+        <ul class="shot-row">
+          <li><div class="phone"><img src="/achikochi/images/android-kippou-map.webp" width="540" height="928" alt="Android 版。地図の上で吉方位を緑、凶方位を赤に色分けした画面" loading="lazy"></div><p>吉方位を地図に色分け</p></li>
+          <li><div class="phone"><img src="/achikochi/images/android-kippou-board.webp" width="540" height="928" alt="Android 版。日付を選んで日盤の吉方位を表示した画面" loading="lazy"></div><p>日付を選んで日盤も</p></li>
+          <li><div class="phone"><img src="/achikochi/images/android-lines.webp" width="540" height="928" alt="Android 版。風水24方位の線を地図に引いた画面" loading="lazy"></div><p>風水24方位の線</p></li>
+        </ul>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">iPhone / iPad</th><th scope="col">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">方位線（4種類）・検索・偏角補正・複数の地図</th><td class="ok">対応</td><td class="ok">対応</td></tr>
+            <tr><th scope="row">本命星から吉方位を色分け（年盤・月盤・日盤）</th><td class="ok">対応</td><td class="ok">対応</td></tr>
+            <tr><th scope="row">日付を選んで吉方位を調べる</th><td class="ok">対応</td><td class="ok">対応</td></tr>
+            <tr><th scope="row">広告を消すプラン</th><td>月額 200円・年額 1,980円</td><td><span class="soon">準備中</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">※ 広告を消すプランは任意です。入らなくても、すべての機能をお使いいただけます。</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>よくある質問</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>無料で使えますか？</summary>
+          <p>はい。広告が表示されますが、方位線・吉方位を含むすべての機能を無料でお使いいただけます。iPhone 版には広告を消す有料プランがあります（Android 版は準備中です）。</p>
+        </details>
+        <details>
+          <summary>吉方位の色分けをせず、方位線だけ使えますか？</summary>
+          <p>はい。「吉方位を表示」はオフが初期設定で、オフのままなら地図の色分けはしません。</p>
+        </details>
+        <details>
+          <summary>年や月の吉方位はいつ切り替わりますか？</summary>
+          <p>年は立春、月は節入りの時刻で切り替えます（国立天文台の暦要項と同じ時刻）。日盤は、冬至・夏至にいちばん近い甲子の日で陽遁と陰遁を切り替えます。</p>
+        </details>
+        <details>
+          <summary>どの凶方位に対応していますか？</summary>
+          <p>五黄殺・暗剣殺・本命殺・本命的殺・月命殺・月命的殺・破・定位対冲です。盤の上で、どれによって凶になったのかを表示します。</p>
+        </details>
+        <details>
+          <summary>遠い場所でも方位は正確ですか？</summary>
+          <p>方位線は球面三角法（大圏）で計算しているため、遠くまで延ばしても方位がずれません。偏角（真北と磁北のずれ）の補正にも対応しています。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <img class="icon" src="/achikochi/app_icon.png" alt="" width="88" height="88">
+      <h2>次のお出かけは、吉方位へ。</h2>
+      <p>あちこち吉方位マップは無料でダウンロードできます。</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/jp/app/id953373015"><img src="/images/btn_appstore.png" alt="App Store からダウンロード"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.daasuu.achikochikichihoui&amp;hl=ja"><img src="/images/btn_googleplay.png" alt="Google Play で手に入れよう"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Masayuki Suda</span>
+    <a href="/achikochi/privacy-policy.html">プライバシーポリシー</a>
+  </div>
+</footer>
+
+</body>
+</html>
