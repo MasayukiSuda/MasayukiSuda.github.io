@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>さんぽログ / Walk Log | サポート</title>
+    <meta name="description" content="歩いた道・距離・時間・速度を地図に記録するシンプルなウォーキングアプリ。記録は端末の中だけに保存します。">
+    <link rel="icon" href="app_icon.png">
+    <style>
+        :root {
+            --accent: #43A047;
+            --accent-dark: #2E7D32;
+            --ink: #3C3C3C;
+            --muted: #777777;
+            --bg: #F4F8F4;
+            --card: #ffffff;
+            --grad: linear-gradient(135deg, #2E7D32 0%, #66BB6A 100%);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--ink);
+            background: var(--bg);
+        }
+        a { color: var(--accent-dark); }
+
+        .hero {
+            background: var(--grad);
+            color: #fff;
+            text-align: center;
+            padding: 64px 20px 72px;
+        }
+        .hero img.icon {
+            width: 104px; height: 104px;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+        }
+        .hero h1 { margin: 22px 0 6px; font-size: 1.9rem; }
+        .hero p { margin: 0; font-size: 1.05rem; opacity: 0.95; }
+        .hero a { color: #fff; }
+
+        main {
+            max-width: 760px;
+            margin: -36px auto 0;
+            padding: 0 16px 64px;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+            padding: 28px 26px;
+            margin-bottom: 22px;
+        }
+        .lead { font-size: 1.05rem; color: var(--muted); margin: 0; }
+        h2 {
+            font-size: 1.15rem;
+            margin: 0 0 12px;
+            padding-left: 12px;
+            border-left: 5px solid var(--accent);
+        }
+        h3 { font-size: 1rem; margin: 18px 0 4px; }
+        h3:first-of-type { margin-top: 0; }
+        p { margin: 0 0 8px; }
+        ul { padding-left: 1.3em; margin: 0; }
+        li { margin-bottom: 8px; }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding: 10px 20px 56px;
+        }
+        footer a { text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <img class="icon" src="app_icon.png" alt="さんぽログのアイコン">
+        <h1>さんぽログ</h1>
+        <p>歩いた道と距離を地図に記録</p>
+        <p><a href="#en">English</a></p>
+    </header>
+
+    <main lang="ja">
+        <section class="card">
+            <p class="lead">歩いた道・距離・時間・速度を地図に記録する、シンプルなウォーキングアプリです。アカウント登録は要りません。記録は端末の中だけに保存します。</p>
+        </section>
+
+        <section class="card">
+            <h2>できること</h2>
+            <ul>
+                <li>記録を始めると、歩いた道を地図に線で描きます。画面をロックしても、ほかのアプリを使っていても記録を続けます</li>
+                <li>距離・時間・平均速度を、歩いている間も確かめられます</li>
+                <li>これまでの散歩を一覧で振り返れます。要らない記録は削除できます</li>
+                <li>日・週・月ごとの距離をグラフで、累計の距離や回数を数字で確かめられます</li>
+                <li>これまでに歩いた道を、地図に重ねて表示できます</li>
+                <li>距離は km とマイル、地図は標準・航空写真・ハイブリッドを選べます</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>よくある質問</h2>
+            <h3>位置情報の許可はどうすればいいですか？</h3>
+            <p>「アプリの使用中は許可」を選んでください。「常に許可」は要りません。記録中は、この許可のまま画面をロックしても記録を続けます。あとから変える場合は、アプリの設定画面か、端末の設定から変更できます。</p>
+            <h3>記録が途切れることがあります</h3>
+            <p>GPS の電波が届きにくい場所（屋内・地下・高い建物の間など）では、位置が取れず線が途切れることがあります。電波が戻れば記録を続けます。また、端末の省電力機能によってはアプリが止められることがあります。Android では、本アプリの電池の設定を「制限なし」にすると改善することがあります。</p>
+            <h3>Android で記録中の通知が出ません</h3>
+            <p>Android 13 以降では、通知を許可している場合だけ記録中の通知が表示されます。通知が出なくても記録は続きます。</p>
+            <h3>機種変更で記録を引き継げますか？</h3>
+            <p>記録は端末の中だけに保存しているため、本アプリから別の端末へ移す機能はありません。端末のバックアップ（iCloud・Google のバックアップ）から復元した場合に、記録が戻ることがあります。</p>
+            <h3>記録を消すには？</h3>
+            <p>履歴の画面から 1 件ずつ削除できます。本アプリを削除すると、すべての記録と設定が消えます。</p>
+        </section>
+
+        <section class="card">
+            <h2>お問い合わせ</h2>
+            <p>不具合やご要望は、次のメールアドレスまでお送りください。お使いの端末と OS のバージョン、起きたことを書いていただけると調べやすくなります。</p>
+            <ul>
+                <li>開発者：Masayuki Suda</li>
+                <li>メールアドレス：<a href="mailto:topman31daasuu@gmail.com">topman31daasuu@gmail.com</a></li>
+            </ul>
+        </section>
+        <div id="en" lang="en">
+        <section class="card">
+            <h2>Walk Log</h2>
+            <p class="lead">A simple walking tracker that records your route, distance, time and speed on a map. No account needed. Your walk history stays on your device.</p>
+        </section>
+
+        <section class="card">
+            <h2>Features</h2>
+            <ul>
+                <li>Start a walk and your route is drawn on the map. Recording continues while the screen is locked or you use other apps</li>
+                <li>See your distance, time and average speed as you walk</li>
+                <li>Look back on past walks, and delete the ones you do not need</li>
+                <li>See your distance by day, week or month in a chart, plus your totals</li>
+                <li>Show all the routes you have walked on the map</li>
+                <li>Choose kilometers or miles, and a standard, satellite or hybrid map</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>FAQ</h2>
+            <h3>Which location permission should I choose?</h3>
+            <p>Choose "While Using the App". "Always" is not needed: recording continues with the screen locked under this permission. You can change it later in the app's settings screen or in your device settings.</p>
+            <h3>My route has gaps</h3>
+            <p>Where GPS signals are weak (indoors, underground, between tall buildings), the location may not be available and the line breaks; recording continues when the signal returns. Battery-saving features may also stop the app. On Android, setting the app's battery usage to "Unrestricted" may help.</p>
+            <h3>I don't see the recording notification on Android</h3>
+            <p>On Android 13 and later, the notification appears only if notifications are allowed. Recording continues without it.</p>
+            <h3>Can I move my walks to a new phone?</h3>
+            <p>Walks are stored only on your device, and the app has no transfer feature. They may come back if you restore your phone from an iCloud or Google backup.</p>
+            <h3>How do I delete my data?</h3>
+            <p>Delete walks one by one from the history screen. Deleting the app removes all walks and settings.</p>
+        </section>
+
+        <section class="card">
+            <h2>Contact</h2>
+            <p>For bug reports or requests, please email us with your device, OS version and what happened.</p>
+            <ul>
+                <li>Developer: Masayuki Suda</li>
+                <li>Email: <a href="mailto:topman31daasuu@gmail.com">topman31daasuu@gmail.com</a></li>
+            </ul>
+        </section>
+        </div>
+    </main>
+
+    <footer>
+        <p><a href="privacy-policy.html">プライバシーポリシー / Privacy Policy</a></p>
+        <p>&copy; Masayuki Suda</p>
+    </footer>
+</body>
+</html>
