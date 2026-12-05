@@ -83,7 +83,7 @@
 
     <main>
         <section class="card" lang="ja">
-            <p class="updated">制定日：2026年12月5日</p>
+            <p class="updated">制定日：2026年12月5日／最終更新日：2026年12月5日</p>
             <p>本プライバシーポリシーは、iOS・Android アプリ「さんぽログ」（英語名 Walk Log。以下「本アプリ」）における利用者の情報の取り扱いについて定めるものです。</p>
 
             <h2>1. 基本方針</h2>
@@ -94,7 +94,9 @@
             <p>本アプリは、以下の情報を<strong>利用者の端末内にのみ</strong>保存します。</p>
             <ul>
                 <li>散歩中の位置情報（緯度・経度・精度・速度・高度・時刻）。歩いた道・距離・時間・速度の記録に使います。</li>
-                <li>散歩の記録（開始・終了の時刻、距離、時間）。履歴と統計の表示に使います。</li>
+                <li>散歩の記録（開始・終了の時刻、距離、時間、歩数）。履歴・カレンダー・統計の表示に使います。</li>
+                <li>歩数。端末の歩数計から、記録中だけ受け取ります。</li>
+                <li>体重（設定画面で入力した場合だけ）。消費カロリーの推定に使います。入力は任意で、いつでも消せます。</li>
                 <li>設定（距離の単位、地図の種類、過去の軌跡を表示するかどうか）。</li>
             </ul>
             <p>位置情報は、記録中は画面のロック中や他のアプリを使っている間も取得します。記録していないときに、バックグラウンドで取得することはありません。</p>
@@ -109,25 +111,32 @@
             <p>地図を表示するとき、表示する範囲の地図データを各社から受け取ります。このとき、表示している範囲、端末の情報、IP アドレス、現在地（位置情報の利用を許可している場合）などが各社へ送られることがあります。Android では、Google Maps SDK が端末の情報、SDK の識別子、地図の操作の情報、動作の診断情報などを Google に送る場合があります。これらの情報は、各社のプライバシーポリシーに従って取り扱われます。</p>
             <p>散歩の記録（過去の道すじ）そのものを地図サービスに送ることはありません。道すじの線は、受け取った地図の上に端末の中で描いています。ただし、記録中は地図が現在地に合わせて動くため、表示範囲から大まかな場所が地図サービスに伝わります。</p>
 
-            <h2>4. 権限について</h2>
+            <h2>4. 画像でシェアする機能</h2>
+            <p>散歩の結果や月のまとめを画像にして、ほかのアプリに渡すことができます。画像は端末の中で作ります。散歩の画像には、歩いた道すじが写ります。iOS では背景に地図も入ります。</p>
+            <p>iOS で地図入りの画像を作るときは、道すじが収まる範囲の地図を Apple から受け取ります（地図を表示するときと同じ扱いです）。道すじそのものは送りません。Android の画像には地図を入れず、道すじだけを描きます。</p>
+            <p>画像が送られるのは、利用者がシェアの画面で選んだアプリや相手だけです。開発者が画像を受け取ることはありません。自宅の近くなど、知られたくない場所が写っていないか、送る前にご確認ください。</p>
+
+            <h2>5. 権限について</h2>
             <ul>
                 <li><strong>位置情報（アプリの使用中のみ）</strong>：現在地の表示と散歩の記録に使います。「常に許可」は求めません。許可は端末の設定からいつでも変更できます。</li>
+                <li><strong>モーションとフィットネス（iOS）／身体活動（Android）</strong>：記録中の歩数を数えるのに使います。許可しなくても、歩数なしで記録できます。</li>
+                <li><strong>写真への追加（iOS）</strong>：シェアの画面で「画像を保存」を選んだときに、画像を写真に追加するのに使います。写真を読み取ることはありません。</li>
                 <li><strong>通知（Android）</strong>：記録中であることを知らせる通知を表示します。本アプリは通知の許可を求めないため、Android 13 以降では通知が表示されないことがあります。表示されなくても記録は続きます。</li>
             </ul>
 
-            <h2>5. データの削除</h2>
-            <p>散歩の記録は、履歴の画面から 1 件ずつ削除できます。本アプリを削除すると、端末内のすべての記録と設定が削除されます。ただし、iCloud や Google のバックアップなど端末のバックアップ機能を利用している場合は、利用者自身のバックアップに含まれ、再インストール時に復元されることがあります（このバックアップを開発者が受け取ることはありません）。開発者側に控えはないため、削除後に開発者が復元することはできません。</p>
+            <h2>6. データの削除</h2>
+            <p>散歩の記録は、履歴の画面から 1 件ずつ削除できます。体重は設定画面から消せます。本アプリを削除すると、端末内のすべての記録と設定が削除されます。ただし、iCloud や Google のバックアップなど端末のバックアップ機能を利用している場合は、利用者自身のバックアップに含まれ、再インストール時に復元されることがあります（このバックアップを開発者が受け取ることはありません）。開発者側に控えはないため、削除後に開発者が復元することはできません。</p>
 
-            <h2>6. お問い合わせで受け取る情報</h2>
+            <h2>7. お問い合わせで受け取る情報</h2>
             <p>メールでお問い合わせいただいた場合、メールアドレスと、お知らせいただいた内容（端末や OS の情報など）を受け取ります。これらは返信と不具合の調査にだけ使い、対応に必要な期間だけ保管し、法令に基づく場合を除いて第三者に提供しません。</p>
 
-            <h2>7. 子どものプライバシー</h2>
-            <p>本アプリは、子どもを含む利用者の氏名・連絡先などの個人情報を収集しません。地図サービスに送られる情報は第3項のとおりです。</p>
+            <h2>8. 子どものプライバシー</h2>
+            <p>本アプリは、子どもを含む利用者の氏名・連絡先などの個人情報を収集しません。地図サービスに送られる情報は第3項・第4項のとおりです。</p>
 
-            <h2>8. 本ポリシーの変更</h2>
+            <h2>9. 本ポリシーの変更</h2>
             <p>法令の改正や本アプリの機能変更に伴い、本ポリシーを変更することがあります。変更後のポリシーは、本ページに掲載した時点で効力を生じるものとします。</p>
 
-            <h2>9. お問い合わせ</h2>
+            <h2>10. お問い合わせ</h2>
             <ul>
                 <li>開発者：Masayuki Suda</li>
                 <li>メールアドレス：<a href="mailto:topman31daasuu@gmail.com">topman31daasuu@gmail.com</a></li>
@@ -135,7 +144,7 @@
         </section>
 
         <section class="card" id="en" lang="en">
-            <p class="updated">Effective date: December 5, 2026</p>
+            <p class="updated">Effective date: December 5, 2026 / Last updated: December 5, 2026</p>
             <p>This policy explains how the iOS and Android app "Walk Log" (Japanese name: さんぽログ; the "App") handles information. If the Japanese and English versions differ, the Japanese version prevails.</p>
 
             <h2>1. Summary</h2>
@@ -145,7 +154,9 @@
             <h2>2. Information stored on your device</h2>
             <ul>
                 <li>Locations during a walk (latitude, longitude, accuracy, speed, altitude and time), used to record your route, distance, time and speed</li>
-                <li>Your walks (start and end time, distance, duration), used for history and statistics</li>
+                <li>Your walks (start and end time, distance, duration, steps), used for history, the calendar and statistics</li>
+                <li>Steps, read from your device's step counter only while recording</li>
+                <li>Your body weight, only if you enter it in settings, used to estimate calories burned. It is optional and can be cleared at any time</li>
                 <li>Settings: distance unit, map type, and whether past routes are shown</li>
             </ul>
             <p>While a walk is being recorded, the App keeps receiving your location when the screen is locked or you use other apps. It never collects your location in the background when you are not recording.</p>
@@ -159,25 +170,32 @@
             <p>To show a map, the App downloads map data for the visible area. The visible area, device information, your IP address and, if you allow location access, your current location may be sent to Apple or Google. On Android, the Google Maps SDK may also send device information, an SDK identifier, map interaction events and diagnostics to Google. This information is handled under each company's privacy policy.</p>
             <p>Your recorded routes are never sent to the map services; the lines are drawn on the device. While recording, however, the map follows your position, so your approximate area can be inferred from the visible region.</p>
 
-            <h2>4. Permissions</h2>
+            <h2>4. Sharing images</h2>
+            <p>You can turn a walk or a month's summary into an image and pass it to another app. The image is made on your device. A walk image shows the route you walked; on iOS it also has a map behind it.</p>
+            <p>To make an image with a map on iOS, the App downloads the map of the area around your route from Apple, as it does when showing a map; the route itself is not sent. On Android, the image shows the route only, without a map.</p>
+            <p>The image goes only to the app or person you choose in the share sheet. The developer never receives it. Before sharing, check that it does not show places you want to keep private, such as near your home.</p>
+
+            <h2>5. Permissions</h2>
             <ul>
                 <li><strong>Location (while using the app)</strong>: used to show where you are and record your walks. The App never asks for "Always" access. You can change this at any time in your device settings.</li>
+                <li><strong>Motion &amp; Fitness (iOS) / Physical activity (Android)</strong>: used to count your steps while recording. Without it, walks are recorded without steps.</li>
+                <li><strong>Add to Photos (iOS)</strong>: used only when you choose "Save Image" in the share sheet, to add the image to your photos. The App never reads your photos.</li>
                 <li><strong>Notifications (Android)</strong>: the App shows a notification while recording. Because the App does not ask for notification permission, the notification may not appear on Android 13 and later. Recording continues without it.</li>
             </ul>
 
-            <h2>5. Deleting your data</h2>
-            <p>You can delete walks one by one from the history screen. Deleting the App removes all walks and settings. If you use iCloud or Google backup, your data may be included in your own backup and restored when you reinstall; the developer never receives these backups and keeps no copy, so deleted data cannot be recovered by the developer.</p>
+            <h2>6. Deleting your data</h2>
+            <p>You can delete walks one by one from the history screen, and clear your weight in settings. Deleting the App removes all walks and settings. If you use iCloud or Google backup, your data may be included in your own backup and restored when you reinstall; the developer never receives these backups and keeps no copy, so deleted data cannot be recovered by the developer.</p>
 
-            <h2>6. Information you send us</h2>
+            <h2>7. Information you send us</h2>
             <p>If you contact us by email, we receive your email address and what you tell us (such as your device and OS). We use it only to reply and investigate, keep it only as long as needed, and do not share it with third parties except as required by law.</p>
 
-            <h2>7. Children's privacy</h2>
-            <p>The App does not collect names, contact details or other personal information from anyone, including children. Information sent to the map services is described in section 3.</p>
+            <h2>8. Children's privacy</h2>
+            <p>The App does not collect names, contact details or other personal information from anyone, including children. Information sent to the map services is described in sections 3 and 4.</p>
 
-            <h2>8. Changes to this policy</h2>
+            <h2>9. Changes to this policy</h2>
             <p>This policy may change if the law or the App's features change. Updates take effect when posted on this page.</p>
 
-            <h2>9. Contact</h2>
+            <h2>10. Contact</h2>
             <ul>
                 <li>Developer: Masayuki Suda</li>
                 <li>Email: <a href="mailto:topman31daasuu@gmail.com">topman31daasuu@gmail.com</a></li>
