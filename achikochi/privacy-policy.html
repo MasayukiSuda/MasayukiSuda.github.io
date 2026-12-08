@@ -83,8 +83,8 @@
 
     <main>
         <section class="card" lang="ja">
-            <p class="updated">制定日：2026年11月2日</p>
-            <p>本プライバシーポリシーは、iOS アプリ「あちこち吉方位」（以下「本アプリ」）における利用者の情報の取り扱いについて定めるものです。本アプリをご利用いただくことで、本ポリシーに同意いただいたものとみなします。</p>
+            <p class="updated">制定日：2026年11月2日／改定日：2026年12月8日（Android 版を追加）</p>
+            <p>本プライバシーポリシーは、iOS アプリ「あちこち吉方位」および Android アプリ「あちこち吉方位マップ」（以下あわせて「本アプリ」）における利用者の情報の取り扱いについて定めるものです。iOS 版と Android 版で取り扱いが異なる点は、それぞれ明記しています。本アプリをご利用いただくことで、本ポリシーに同意いただいたものとみなします。</p>
 
             <h2>1. 基本方針</h2>
             <p>本アプリで登録した地図（中心の地点・偏角・方位線の種類など）や生年月日は、<strong>すべて利用者の端末内にだけ保存</strong>され、開発者がこれを受け取ったり、第三者へ提供したりすることはありません。アカウント登録やログインは不要で、本アプリ専用のサーバーもありません。</p>
@@ -95,6 +95,7 @@
             <ul>
                 <li>登録した地図（名前、中心の地点の緯度・経度、偏角、方位線の種類、表示中の地図）</li>
                 <li>吉方位の設定（表示のオン・オフ、共通の生年月日、地図ごとの生年月日）</li>
+                <li>検索の履歴（Android 版のみ。検索した地名とその地点）</li>
                 <li>アプリの設定と表示のための記録（レビューのお願いや広告の表示回数の制御、新機能のお知らせを見たかどうか、広告なしプランの加入状態など）</li>
             </ul>
             <p>生年月日は、本命星・月命星と吉方位を端末内で計算するためにだけ使い、外部へ送信しません。</p>
@@ -102,14 +103,15 @@
             <h2>3. 位置情報と地図・検索</h2>
             <ul>
                 <li>位置情報の利用を許可した場合、現在地を地図の中心に表示するために位置情報を使います。位置情報を開発者が受け取ることはなく、保存もしません（利用者が現在地を地図の中心として登録した場合に、その地点が端末内に保存されるだけです）。</li>
-                <li>許可しない場合でも、検索や地図の操作で中心を決めれば、すべての機能を利用できます。許可は端末の「設定 &gt; プライバシーとセキュリティ &gt; 位置情報サービス」からいつでも変更できます。</li>
-                <li>地図の表示と地名の検索には、Apple が提供する地図サービス（Apple マップ／MapKit）を利用しています。表示している範囲や検索語は、地図や検索結果を返すために Apple へ送信されます。その取り扱いは Apple のプライバシーポリシーに従います（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a>）。</li>
+                <li>許可しない場合でも、検索や地図の操作で中心を決めれば、すべての機能を利用できます。許可はいつでも変更できます（iOS：端末の「設定 &gt; プライバシーとセキュリティ &gt; 位置情報サービス」、Android：端末の「設定 &gt; アプリ &gt; あちこち吉方位マップ &gt; 権限」）。</li>
+                <li><strong>iOS 版</strong>：地図の表示と地名の検索には、Apple が提供する地図サービス（Apple マップ／MapKit）を利用しています。表示している範囲や検索語は、地図や検索結果を返すために Apple へ送信されます。その取り扱いは Apple のプライバシーポリシーに従います（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a>）。</li>
+                <li><strong>Android 版</strong>：地図の表示には Google が提供する「Google Maps Platform」を、地名の検索には端末の地名検索機能と Google の Geocoding API を利用しています。表示している範囲や検索語は、地図や検索結果を返すために Google へ送信されます。その取り扱いは Google のプライバシーポリシーに従います（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a>）。</li>
             </ul>
 
             <h2>4. 広告について</h2>
             <p>本アプリは、Google LLC が提供する「<strong>Google AdMob</strong>」を利用して、画面下部のバナー広告と、画面を切り替える際の全画面広告を表示します。広告の配信には、AdMob を通じて Meta Platforms, Inc. の「<strong>Meta Audience Network</strong>」を利用する場合があります。広告の配信にあたり、これらのサービスは以下のような情報を取得し、各社のサーバーへ送信する場合があります。</p>
             <ul>
-                <li>広告識別子（IDFA。後述のトラッキングを許可した場合のみ）</li>
+                <li>広告識別子（iOS：IDFA。後述のトラッキングを許可した場合のみ／Android：広告 ID）</li>
                 <li>IP アドレス、およびそこから推定されるおおよその位置情報</li>
                 <li>広告の表示回数・タップなどの操作、端末・OS に関する情報、広告 SDK の動作に関する診断情報</li>
             </ul>
@@ -120,9 +122,11 @@
                 <li>Meta Audience Network：<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">https://www.facebook.com/privacy/policy/</a></li>
             </ul>
 
-            <p><strong>トラッキングの許可（App Tracking Transparency）</strong><br>広告識別子（IDFA）を用いたトラッキングを行う前に、OS の「トラッキングの許可を求める」ダイアログで利用者の同意を確認します。許可しない場合でも広告は表示されますが、利用者の興味に基づかない広告になります。アプリの機能はすべて同じように利用できます。同意の状態は、端末の「設定 &gt; プライバシーとセキュリティ &gt; トラッキング」からいつでも変更できます。</p>
+            <p><strong>トラッキングの許可（iOS 版：App Tracking Transparency）</strong><br>広告識別子（IDFA）を用いたトラッキングを行う前に、OS の「トラッキングの許可を求める」ダイアログで利用者の同意を確認します。許可しない場合でも広告は表示されますが、利用者の興味に基づかない広告になります。アプリの機能はすべて同じように利用できます。同意の状態は、端末の「設定 &gt; プライバシーとセキュリティ &gt; トラッキング」からいつでも変更できます。</p>
 
-            <p><strong>広告なしプラン（自動更新サブスクリプション）</strong><br>アプリ内で「広告なしプラン」（月額・年額の自動更新サブスクリプション）に加入すると、広告が表示されなくなります。購入・決済・解約と購入履歴は Apple の App Store が取り扱い、開発者が支払い情報や Apple アカウントの情報を受け取ることはありません。加入しているかどうかは端末内で App Store の情報から判定します。加入中は広告 SDK を起動せず、トラッキングの許可も求めないため、広告に関する情報の取得は行われません。解約は、端末の「設定 &gt; [利用者名] &gt; サブスクリプション」からいつでも行えます。</p>
+            <p><strong>広告 ID（Android 版）</strong><br>広告 ID は、端末の「設定 &gt; プライバシー &gt; 広告」（端末によっては「設定 &gt; Google &gt; 広告」）から削除またはリセットできます。削除しても広告は表示されますが、利用者の興味に基づかない広告になります。アプリの機能はすべて同じように利用できます。</p>
+
+            <p><strong>広告なしプラン（自動更新サブスクリプション）</strong><br>アプリ内で「広告なしプラン」（月額・年額の自動更新サブスクリプション）に加入すると、広告が表示されなくなります。購入・決済・解約と購入履歴は Apple の App Store（iOS）または Google Play（Android）が取り扱い、開発者が支払い情報や Apple アカウント・Google アカウントの情報を受け取ることはありません。加入しているかどうかは、端末内で App Store または Google Play の情報から判定し、その結果を端末内に記録します。加入中は広告を読み込まず、アプリの起動時に加入中であれば広告 SDK も起動しません（iOS 版ではトラッキングの許可も求めません）。解約はいつでも行えます（iOS：端末の「設定 &gt; [利用者名] &gt; サブスクリプション」、Android：Google Play ストアの「お支払いと定期購入 &gt; 定期購入」）。</p>
 
             <h2>5. 利用状況の分析とクラッシュレポート</h2>
             <p>本アプリは、機能の改善と不具合の修正のために、Google LLC が提供する「<strong>Firebase Analytics</strong>」と「<strong>Firebase Crashlytics</strong>」を利用しています。</p>
@@ -139,7 +143,7 @@
             <p>本アプリには、本ポリシーや利用規約などの外部ウェブサイトへのリンクが含まれます。リンク先における情報の取り扱いは、当該サイトのプライバシーポリシーをご確認ください。</p>
 
             <h2>8. データの削除</h2>
-            <p>端末内に保存された情報は、本アプリを削除するとすべて削除されます。ただし、iCloud バックアップなど端末のバックアップ機能を利用している場合は、利用者自身のバックアップに含まれ、再インストール時に復元されることがあります（このバックアップを開発者が受け取ることはありません）。開発者側に控えはないため、削除後に開発者が復元することはできません。広告なしプランは、再インストールや機種変更のあとも、アプリ内の「購入を復元」から引き続き利用できます。</p>
+            <p>端末内に保存された情報は、本アプリを削除するとすべて削除されます。iOS 版では、iCloud バックアップなど端末のバックアップ機能を利用している場合は、利用者自身のバックアップに含まれ、再インストール時に復元されることがあります（このバックアップを開発者が受け取ることはありません）。Android 版では、本アプリのデータは端末のバックアップや機種変更時の引き継ぎの対象外です。開発者側に控えはないため、削除後に開発者が復元することはできません。広告なしプランは、再インストールや機種変更のあとも、アプリ内の「購入を復元」から引き続き利用できます。</p>
 
             <h2>9. 子どものプライバシー</h2>
             <p>本アプリは 13 歳未満の方を対象としていません。開発者は利用者の氏名・連絡先などの個人情報を収集しません。本アプリには第三者の広告が表示され、第4項の情報が取得される場合があります。</p>
@@ -155,8 +159,8 @@
         </section>
 
         <section class="card" id="en" lang="en">
-            <p class="updated">Effective date: November 2, 2026</p>
-            <p>This policy explains how the iOS app "Achikochi Kippoui" (the "App") handles information. By using the App, you agree to this policy. If the Japanese and English versions differ, the Japanese version prevails.</p>
+            <p class="updated">Effective date: November 2, 2026 / Last updated: December 8, 2026 (Android added)</p>
+            <p>This policy explains how the iOS app "Achikochi Kippoui" and the Android app "Achikochi" (together, the "App") handle information. Where the iOS and Android versions differ, this is stated. By using the App, you agree to this policy. If the Japanese and English versions differ, the Japanese version prevails.</p>
 
             <h2>1. Summary</h2>
             <p>The maps you register (center point, declination, line type, etc.) and birth dates are <strong>stored only on your device</strong>. The developer never receives them or shares them with anyone. There are no accounts and no server of our own.</p>
@@ -166,6 +170,7 @@
             <ul>
                 <li>Your maps: name, latitude and longitude of the center point, declination, line type, and which map is selected</li>
                 <li>Lucky direction settings: on/off, your birth date, and per-map birth dates</li>
+                <li>Search history (Android only): the places you searched and their locations</li>
                 <li>App settings and records needed for display: review prompt and ad frequency counters, whether you have seen a feature announcement, and your ad-free plan status</li>
             </ul>
             <p>Birth dates are used only to calculate your stars and lucky directions on the device and are never sent anywhere.</p>
@@ -173,25 +178,27 @@
             <h2>3. Location, maps and search</h2>
             <ul>
                 <li>If you allow location access, the App uses your location to show where you are on the map. The developer never receives or stores your location (a point is saved on the device only when you register it as a map center yourself).</li>
-                <li>All features work without location access. You can change the permission at any time in Settings &gt; Privacy &amp; Security &gt; Location Services.</li>
-                <li>Maps and place search are provided by Apple Maps (MapKit). The visible region and your search terms are sent to Apple to return maps and results, under Apple's privacy policy (<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a>).</li>
+                <li>All features work without location access. You can change the permission at any time (iOS: Settings &gt; Privacy &amp; Security &gt; Location Services; Android: Settings &gt; Apps &gt; Achikochi &gt; Permissions).</li>
+                <li><strong>Android:</strong> Maps are provided by Google Maps Platform, and place search uses the device's geocoder and Google's Geocoding API. The visible region and your search terms are sent to Google to return maps and results, under Google's privacy policy (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a>).</li>
+                <li><strong>iOS:</strong> Maps and place search are provided by Apple Maps (MapKit). The visible region and your search terms are sent to Apple to return maps and results, under Apple's privacy policy (<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a>).</li>
             </ul>
 
             <h2>4. Advertising</h2>
-            <p>The App shows banner ads and full-screen ads between screens using <strong>Google AdMob</strong> (Google LLC), which may serve ads through <strong>Meta Audience Network</strong> (Meta Platforms, Inc.). These services may collect the advertising identifier (IDFA, only if you allow tracking), your IP address and approximate location derived from it, ad impressions and taps, device and OS information, and SDK diagnostics. They are used to serve ads, cap frequency, measure performance, prevent fraud and, if you allow tracking, personalize ads. Your maps, birth dates and search terms are never sent to ad services.</p>
+            <p>The App shows banner ads and full-screen ads between screens using <strong>Google AdMob</strong> (Google LLC), which may serve ads through <strong>Meta Audience Network</strong> (Meta Platforms, Inc.). These services may collect the advertising identifier (on iOS the IDFA, only if you allow tracking; on Android the advertising ID), your IP address and approximate location derived from it, ad impressions and taps, device and OS information, and SDK diagnostics. They are used to serve ads, cap frequency, measure performance, prevent fraud and, if you allow tracking, personalize ads. Your maps, birth dates and search terms are never sent to ad services.</p>
             <ul>
                 <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
                 <li>How Google uses data in ads: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">https://policies.google.com/technologies/ads</a></li>
                 <li>Meta Audience Network: <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">https://www.facebook.com/privacy/policy/</a></li>
             </ul>
-            <p><strong>App Tracking Transparency.</strong> Before any tracking with the IDFA, the App asks for your permission through the system dialog. If you decline, ads are still shown but are not based on your interests, and every feature works the same. You can change this at any time in Settings &gt; Privacy &amp; Security &gt; Tracking.</p>
-            <p><strong>Ad-free plan (auto-renewable subscription).</strong> Subscribing to the monthly or yearly ad-free plan removes all ads. Purchases, payments, cancellations and purchase history are handled by Apple's App Store; the developer never receives your payment or Apple Account information. Your subscription status is checked on the device using App Store data. While subscribed, the App does not start the ad SDKs or ask for tracking permission, so no advertising information is collected. You can cancel at any time in Settings &gt; [your name] &gt; Subscriptions.</p>
+            <p><strong>App Tracking Transparency (iOS).</strong> Before any tracking with the IDFA, the App asks for your permission through the system dialog. If you decline, ads are still shown but are not based on your interests, and every feature works the same. You can change this at any time in Settings &gt; Privacy &amp; Security &gt; Tracking.</p>
+            <p><strong>Advertising ID (Android).</strong> You can delete or reset your advertising ID in Settings &gt; Privacy &gt; Ads (on some devices, Settings &gt; Google &gt; Ads). Ads are still shown but are not based on your interests, and every feature works the same.</p>
+            <p><strong>Ad-free plan (auto-renewable subscription).</strong> Subscribing to the monthly or yearly ad-free plan removes all ads. Purchases, payments, cancellations and purchase history are handled by Apple's App Store (iOS) or Google Play (Android); the developer never receives your payment, Apple Account or Google Account information. Your subscription status is checked on the device using App Store or Google Play data and recorded on the device. While subscribed, the App does not load ads, and if you are subscribed when the App starts it does not start the ad SDKs (on iOS it also does not ask for tracking permission). You can cancel at any time (iOS: Settings &gt; [your name] &gt; Subscriptions; Android: Google Play Store &gt; Payments &amp; subscriptions &gt; Subscriptions).</p>
 
             <h2>5. Analytics and crash reports</h2>
             <p>The App uses <strong>Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong> (Google LLC). Analytics counts screen views and actions (for example: searched, selected a line type, turned on lucky directions, opened or subscribed to the ad-free plan) together with the option chosen; <strong>it never sends your map locations, birth dates or search terms</strong>. Device and OS type, app version and an app-instance identifier are also sent. Crashlytics sends crash details (where it happened, device, OS and app version) when the App crashes. See Google's privacy policy and <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy information</a>.</p>
 
             <h2>6. Deleting your data</h2>
-            <p>Deleting the App removes all data it stored. If you use iCloud Backup, your data may be included in your own backup and restored when you reinstall; the developer never receives these backups. An ad-free subscription can be restored after reinstalling or changing devices with "Restore Purchases" in the App.</p>
+            <p>Deleting the App removes all data it stored. On Android, the App's data is excluded from device backups and device-to-device transfer. On iOS, if you use iCloud Backup, your data may be included in your own backup and restored when you reinstall; the developer never receives these backups. An ad-free subscription can be restored after reinstalling or changing devices with "Restore Purchases" in the App.</p>
 
             <h2>7. Children's privacy</h2>
             <p>The App is not directed at children under 13. The developer does not collect names, contact details or other personal information. Third-party ads are shown and may collect the information described in section 4.</p>
