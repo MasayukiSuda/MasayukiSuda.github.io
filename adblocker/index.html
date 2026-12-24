@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>広告ブロック / Ad Block | サポート</title>
+    <meta name="description" content="Safari の広告とトラッカーを消す iPhone・iPad アプリ。買い切りで、見ているページの内容はアプリに伝わりません。">
+    <link rel="icon" href="app_icon.png">
+    <style>
+        :root {
+            --accent: #0B7F76;
+            --accent-dark: #005F59;
+            --ink: #3C3C3C;
+            --muted: #777777;
+            --bg: #F3F8F7;
+            --card: #ffffff;
+            --grad: linear-gradient(135deg, #005F59 0%, #18A999 100%);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--ink);
+            background: var(--bg);
+        }
+        a { color: var(--accent-dark); }
+
+        .hero {
+            background: var(--grad);
+            color: #fff;
+            text-align: center;
+            padding: 64px 20px 72px;
+        }
+        .hero img.icon {
+            width: 104px; height: 104px;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+        }
+        .hero h1 { margin: 22px 0 6px; font-size: 1.9rem; }
+        .hero p { margin: 0; font-size: 1.05rem; opacity: 0.95; }
+        .hero a { color: #fff; }
+
+        main {
+            max-width: 760px;
+            margin: -36px auto 0;
+            padding: 0 16px 64px;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+            padding: 28px 26px;
+            margin-bottom: 22px;
+        }
+        .lead { font-size: 1.05rem; color: var(--muted); margin: 0; }
+        h2 {
+            font-size: 1.15rem;
+            margin: 0 0 12px;
+            padding-left: 12px;
+            border-left: 5px solid var(--accent);
+        }
+        h3 { font-size: 1rem; margin: 18px 0 4px; }
+        h3:first-of-type { margin-top: 0; }
+        p { margin: 0 0 8px; }
+        ul { padding-left: 1.3em; margin: 0; }
+        li { margin-bottom: 8px; }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding: 10px 20px 56px;
+        }
+        footer a { text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <img class="icon" src="app_icon.png" alt="広告ブロックのアイコン">
+        <h1>広告ブロック</h1>
+        <p>Safari の広告とトラッカーを消す</p>
+        <p><a href="#en">English</a></p>
+    </header>
+
+    <main lang="ja">
+        <section class="card">
+            <p class="lead">Safari で開いたページの広告とトラッカーを消すアプリです。買い切りで、月額料金も会員登録もありません。見ているページの内容がアプリに伝わることはありません。</p>
+        </section>
+
+        <section class="card">
+            <h2>使い方</h2>
+            <ol>
+                <li>「設定」アプリを開く</li>
+                <li>「アプリ」→「Safari」→「機能拡張」を開く（iOS 17 では「Safari」→「機能拡張」）</li>
+                <li>「広告をブロック」と「トラッカーをブロック」をオンにする</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>よくある質問</h2>
+            <h3>広告が消えません</h3>
+            <p>Safari の機能拡張の設定で、2 つともオンになっているか確認してください。オンなのに消えないときは、アプリで「ルールを更新する」を押してから、ページを読み込み直してください。</p>
+            <h3>ページがうまく表示されません</h3>
+            <p>アプリの「許可するサイト」に、そのサイトのアドレスを追加してください。追加したサイトでは何もブロックしません。</p>
+            <h3>ほかのアプリの広告も消せますか？</h3>
+            <p>消せません。Safari で開いたページだけが対象です。YouTube などの動画広告も、消せないことがあります。</p>
+            <h3>見ているページは知られますか？</h3>
+            <p>知られません。アプリはブロックするものの一覧を Safari に渡すだけで、見ているページの内容を受け取ることはできません。</p>
+        </section>
+
+        <section class="card">
+            <h2>フィルタとライセンス</h2>
+            <p>ブロックのルールは、The EasyList authors による <a href="https://easylist.to/">EasyList</a> と EasyPrivacy を Safari の形式に変換し、日本の広告向けのルールを足したものです。変換後のルールは <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> で公開しています（<a href="https://github.com/MasayukiSuda/MasayukiSuda.github.io/tree/master/adblocker">ルールと変換方法</a>）。EasyList の作者が本アプリを推奨しているわけではありません。</p>
+        </section>
+
+        <section class="card">
+            <h2>お問い合わせ</h2>
+            <p>広告が消えないページや表示が崩れるページは、そのアドレスと、お使いの端末・OS のバージョンを書いてお送りください。いただいた情報の扱いは<a href="privacy-policy.html">プライバシーポリシー</a>をご覧ください。</p>
+            <ul>
+                <li>開発者：Masayuki Suda</li>
+                <li>メールアドレス：<a href="mailto:support@daasuu.com">support@daasuu.com</a></li>
+            </ul>
+        </section>
+
+        <div id="en" lang="en">
+        <section class="card">
+            <h2>Ad Block</h2>
+            <p class="lead">Ad Block removes ads and trackers from the pages you open in Safari. Pay once: no subscription and no account. The app never sees the pages you visit.</p>
+        </section>
+
+        <section class="card">
+            <h2>Getting started</h2>
+            <ol>
+                <li>Open the Settings app</li>
+                <li>Go to Apps &gt; Safari &gt; Extensions (on iOS 17, Safari &gt; Extensions)</li>
+                <li>Turn on “Block Ads” and “Block Trackers”</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>FAQ</h2>
+            <h3>I still see ads</h3>
+            <p>Check that both extensions are on in Safari’s settings. If they are, tap “Update rules” in the app, then reload the page.</p>
+            <h3>A page doesn’t work properly</h3>
+            <p>Add its address to “Allowed sites” in the app. Nothing is blocked on the sites you add.</p>
+            <h3>Does it block ads in other apps?</h3>
+            <p>No. It works only on pages you open in Safari. Some video ads, such as those on YouTube, may still appear.</p>
+            <h3>Can you see what I browse?</h3>
+            <p>No. The app only gives Safari a list of what to block. It has no way to receive the pages you visit.</p>
+        </section>
+
+        <section class="card">
+            <h2>Filter lists and license</h2>
+            <p>The rules are adapted from <a href="https://easylist.to/">EasyList</a> and EasyPrivacy by The EasyList authors, converted to Safari’s format with a few rules added for Japanese ads. The adapted rules are available under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (<a href="https://github.com/MasayukiSuda/MasayukiSuda.github.io/tree/master/adblocker">rules and converter</a>). The EasyList authors do not endorse this app.</p>
+        </section>
+
+        <section class="card">
+            <h2>Contact</h2>
+            <p>If a page still shows ads or looks broken, please email us its address with your device and OS version. See the <a href="privacy-policy.html#en">Privacy Policy</a> for how we handle it.</p>
+            <ul>
+                <li>Developer: Masayuki Suda</li>
+                <li>Email: <a href="mailto:support@daasuu.com">support@daasuu.com</a></li>
+            </ul>
+        </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p><a href="privacy-policy.html">プライバシーポリシー / Privacy Policy</a></p>
+        <p>&copy; Masayuki Suda</p>
+    </footer>
+</body>
+</html>
