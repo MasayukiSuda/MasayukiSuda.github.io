@@ -134,3 +134,8 @@ test('サイト別のセレクタは、例外と親子関係のサイトでは�
   assert.deepEqual(rule.trigger['if-domain'], ['*y.jp']);
   assert.equal(hides(of('x.jp##.ad\nnotx.jp#@#.ad')).length, 1);
 });
+
+test('generichide は、domain に書かれたサイトにも効く', () => {
+  const [rule] = hides(of('##.ad\n@@$generichide,domain=x.jp|y.jp'));
+  assert.deepEqual(rule.trigger['unless-domain'], ['*x.jp', '*y.jp']);
+});
