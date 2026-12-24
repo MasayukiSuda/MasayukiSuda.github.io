@@ -14,8 +14,8 @@ permissions:
 jobs:
   update:
     # WebKit でコンパイルできるかを確かめるため macOS を使う。
-    # macos-latest (Apple Silicon) は混雑で割り当てられず失敗することがあるため、Intel を使う
-    runs-on: macos-26-intel
+    # macos-latest と macos-26-intel は、割り当て待ちや開始前の停止で失敗した (2026-12-24)
+    runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
