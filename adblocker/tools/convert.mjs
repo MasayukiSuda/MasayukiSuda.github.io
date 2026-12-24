@@ -114,7 +114,7 @@ export function patternToRegex(pattern) {
   if (!suffix) rest = rest.replace(/\*+$/, '');
   if (rest === '') return prefix || suffix ? null : '.*';
 
-  const hostOnly = prefix.length > 1 && /^[a-z0-9.-]+\^$/i.test(rest);
+  const hostOnly = !suffix && prefix.length > 1 && /^[a-z0-9.-]+\^$/i.test(rest);
   if (hostOnly) return `${prefix}${escapeRegex(rest.slice(0, -1))}[:/]`;
 
   let endsWithSeparator = false;
@@ -203,6 +203,8 @@ function hostOf(pattern) {
   const name = host[1].replace(/\.$/, '');
   return expandDomain(host[1].endsWith('.') || host[2].startsWith('.') ? `${name}.*` : name);
 }
+
+const isSameOrSubdomain = (domain, parent) => domain === parent || domain.endsWith(`.${parent}`);
 
 const chunk = (items, size) =>
   Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, (i + 1) * size));
@@ -309,8 +311,13 @@ export function convert(texts, exceptionTexts = []) {
     const except = selectorExceptions.get(selector) ?? new Set();
     if (except.has('*')) continue;
     if (include.length && exclude.length) { skip('mixed-domains'); continue; }
+    // if-domain はサブドメインにも効く。例外と親子関係にあるサイトは、隠しすぎないよう対象から外す。
+    const kept = include.filter((d) => ![...except].some((e) => isSameOrSubdomain(d, e) || isSameOrSubdomain(e, d)));
+    if (include.some((d) => !kept.includes(d) && [...except].some((e) => e !== d && isSameOrSubdomain(e, d)))) {
+      skip('partial-selector-exception');
+    }
     const domains = {
-      include: include.filter((d) => !except.has(d)),
+      include: kept,
       exclude: include.length ? [] : [...exclude, ...except, ...noGenericHide],
     };
     if (include.length && !domains.include.length) continue;
@@ -320,11 +327,12 @@ export function convert(texts, exceptionTexts = []) {
   }
   for (const { domains, selectors } of bySite.values()) rules.push(...hide(domainCondition(domains), [...selectors]));
 
-  // 5. サイトごと除外する例外
+  // 5. ページごと除外する例外。ホスト名だけの指定はサイト全体、それ以外は当てはまる URL のページだけに効かせる。
   for (const r of exceptions.filter((r) => r.document)) {
-    const hosts = hostOf(r.pattern);
-    if (hosts?.length) rules.push({ trigger: { 'url-filter': '.*', 'if-domain': hosts.map((d) => `*${d}`) }, action: ignore });
-    else skip('document-exception');
+    if (r.domains.include.length || r.domains.exclude.length || r.party) { skip('document-exception'); continue; }
+    const host = r.pattern.match(/^\|\|([a-z0-9.-]+)\^?$/i)?.[1];
+    const page = host ? { 'if-domain': expandDomain(host).map((d) => `*${d}`) } : { 'if-top-url': [r.regex] };
+    rules.push({ trigger: { 'url-filter': '.*', ...page }, action: ignore });
   }
 
   const seen = new Set();

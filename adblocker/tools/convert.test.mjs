@@ -25,6 +25,8 @@ test('^ は区切り文字と URL の終わりに当てはまる', () => {
 test('| は先頭と末尾を固定し、* は任意の文字列になる', () => {
   assert.ok(matches('|https://a.com/*.gif|', 'https://a.com/x.gif'));
   assert.ok(!matches('|https://a.com/*.gif|', 'https://a.com/x.gif?1'));
+  assert.ok(matches('||a.com^|', 'https://a.com/'));
+  assert.ok(!matches('||a.com^|', 'https://a.com/app.js'));
   assert.ok(matches('.gif?ad=', 'https://a.com/x.gif?ad=1'));
   assert.ok(!matches('.gif?ad=', 'https://a.com/xygifad=1'));
 });
@@ -115,4 +117,20 @@ test('サイトごとの例外は最後に置く', () => {
   assert.deepEqual(rules.at(-1), {
     trigger: { 'url-filter': '.*', 'if-domain': ['*x.jp'] }, action: { type: 'ignore-previous-rules' },
   });
+});
+
+test('ページを指す例外は、そのページだけに効く', () => {
+  const last = of('##.ad\n@@||x.jp/a/b.html$document').at(-1);
+  assert.equal(last.trigger['if-domain'], undefined);
+  const [top] = last.trigger['if-top-url'];
+  assert.ok(new RegExp(top).test('https://x.jp/a/b.html'));
+  assert.ok(!new RegExp(top).test('https://x.jp/other'));
+});
+
+test('サイト別のセレクタは、例外と親子関係のサイトでは隠さない', () => {
+  assert.equal(hides(of('x.jp##.ad\nsub.x.jp#@#.ad')).length, 0);
+  assert.equal(hides(of('sub.x.jp##.ad\nx.jp#@#.ad')).length, 0);
+  const [rule] = hides(of('x.jp,y.jp##.ad\nsub.x.jp#@#.ad'));
+  assert.deepEqual(rule.trigger['if-domain'], ['*y.jp']);
+  assert.equal(hides(of('x.jp##.ad\nnotx.jp#@#.ad')).length, 1);
 });
