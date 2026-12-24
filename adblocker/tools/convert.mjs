@@ -296,7 +296,11 @@ export function convert(texts, exceptionTexts = []) {
 
   // 4. 広告枠を隠すルール。ignore-previous-rules を使うと通信のルールまで消えるため、対象サイトの除外で表す。
   const noGenericHide = new Set();
-  for (const r of active.filter((r) => r.generichide)) (hostOf(r.pattern) ?? []).forEach((d) => noGenericHide.add(d));
+  for (const r of active.filter((r) => r.generichide)) {
+    // `@@$generichide,domain=a.com|b.com` のように、サイトが domain だけに書かれることもある。
+    const sites = r.domains.include.length ? r.domains.include : hostOf(r.pattern) ?? [];
+    sites.forEach((d) => noGenericHide.add(d));
+  }
 
   const plainGeneric = [];
   for (const selector of genericSelectors) {
