@@ -1,0 +1,2 @@
+# 自動生成の大きなファイル。差分を表示しない
+adblocker/rules/*.json -diff linguist-generated

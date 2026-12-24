@@ -1,0 +1,6 @@
+! Title: 日本向けの追加ルール
+! EasyList / EasyPrivacy に無い、日本の広告配信だけを書く。
+! 足すときは、実際に広告を配っているホストだと確かめてから。
+||nend.net^$third-party
+||yads.c.yimg.jp^
+||yads.yahoo.co.jp^
