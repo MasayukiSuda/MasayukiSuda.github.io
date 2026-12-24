@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "version": 1798091949,
+  "generatedAt": "2026-12-24T05:59:09.000Z",
+  "lists": {
+    "ads": {
+      "path": "ads.json",
+      "sha256": "9668945de8410c8742b2364fb3a585eea822653c5e60e01741f31a608bf3e33f",
+      "bytes": 9417267,
+      "rules": 66365
+    },
+    "trackers": {
+      "path": "trackers.json",
+      "sha256": "e67e4f49bb83328c3b1559940d5f2f1619d9cee1fbeb74b80dc5071bfc90adb4",
+      "bytes": 6378292,
+      "rules": 57664
+    }
+  }
+}
