@@ -28,6 +28,6 @@ node build.mjs                   # 取得して rules/ に書き出す
 swift validate.swift ../rules    # WebKit でコンパイルできるか確かめる (macOS だけ)
 ```
 
-毎週月曜に GitHub Actions (`.github/workflows/adblocker-rules.yml`) が同じことを行い、変わっていれば公開する。
+自動更新はしていない。ルールを新しくするときは手元の Mac で上を実行し、`rules/` に差分があれば master に入れて公開する。
 
 日本の広告配信で足りないものは `tools/japan.txt` に足す。
