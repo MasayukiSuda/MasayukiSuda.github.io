@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": 1798092938,
-  "generatedAt": "2026-12-24T06:15:38.000Z",
+  "version": 1798407604,
+  "generatedAt": "2026-12-27T21:40:04.000Z",
   "lists": {
     "ads": {
       "path": "ads.json",
-      "sha256": "f972589533851ca248496bd04861c956f1bf97038ea3f387294306eae5d760ce",
-      "bytes": 9598403,
-      "rules": 66367
+      "sha256": "38ad17df5efa19f799db00fed38dbb38a812a2b63640227aab6b1f9f26c4ef8a",
+      "bytes": 9746471,
+      "rules": 67703
     },
     "trackers": {
       "path": "trackers.json",
-      "sha256": "4dba84457c9f48c3c935f65f6d2a6b67ff46b736e05d67aea9c8acf80e8a82d1",
-      "bytes": 6378925,
-      "rules": 57664
+      "sha256": "e06be90860517b4d8321b0ee714b6fb3f6b4866b9651e00877a2e9f4218d7067",
+      "bytes": 6387793,
+      "rules": 57749
     }
   }
 }
